@@ -9,6 +9,8 @@ The analysis consists of four main steps:
 4. [Resolution estimation](Resolution-estimation)
 
 The data reduction step can be skipped for those who would like to try an EMC reconstruction immediately.
-This can be done by downloading the metadata provided by us, which is described in the end of Data reduction.
+This can be done by downloading the reduced data provided by us, which is described in the end of Data reduction.
 
 The workflow of the analysis is shown below:
+
+<img src="https://github.com/tl578/EMC-for-SMX/blob/deploy/images/smx-workflow.png" width=420>
