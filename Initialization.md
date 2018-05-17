@@ -14,7 +14,7 @@ This creates ```EMC-for-SMX```, the working directory for the intensity reconstr
 
 After moving to ```EMC-for-SMX```, the initialization step is completed by executing the command:
 ```
-python init-recon.py [metadata-dir]
+python init-recon.py [reduced-data-dir]
 ```
-Here ```[metadata-dir]``` represents the directory that will be used to store metadata on your local computer cluster.
-For the test dataset used in our demonstration, the resulting metadata size is about 400 GB.
+Here ```[reduced-data-dir]``` represents the directory that will be used to store the reduced data on your local computer cluster.
+For the test dataset used in our demonstration, the resulting reduced data size is about 400 GB.
