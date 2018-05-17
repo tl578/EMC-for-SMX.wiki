@@ -1,12 +1,13 @@
 The data reduction step can be divided into the following processes:
-- [make-detector](#make-detector)
+- [Mapping detector pixels](#mapping-detector-pixels)
+- [Background estimation and peak finding](#background-estimation-and-peak-finding)
 
 
 Here we generate the necessary files for the EMC reconstruction.
 For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [skip data reduction](#skip-data-reduction).
 
 
-### make-detector
+### Mapping detector pixels
 We start by updating the experimental parameters in the ```[make-detector]``` section of ```config.ini```:
 ```ini
 [make-detector]
@@ -53,5 +54,22 @@ The beamstop region will be masked out when generating the files that record the
 gcc make-detector.c -O3 -lm -o det
 ./det ../config.ini >> run.log
 ```
+
+### Background estimation and peak finding
+In our analysis, we assume that the background scatter in each data frame is azimuthally symmetric about the incident X-ray beam.
+After moving to the directory, ```make-background```, we generate the lists of the filenames associated with each data frame using the command:
+```
+python make-filelists.py [raw-data-dir]
+```
+Here ```[raw-data-dir]``` is the path to the directory that contains the *cbf* files downloaded from CXIDB.
+
+Then we update the parameters in the ```[make-background]``` section in ```config.ini```:
+```ini
+[make-background]
+num_raw_data = 79992
+hot_pix_thres = 1e4
+qlen = 500
+```
+
 
 ### skip data reduction
