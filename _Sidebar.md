@@ -1,2 +1,5 @@
 - [Home](Home)
   - [Initialization](Initialization)
+  - [Data reduction](Data reduction)
+  - [EMC reconstruction](EMC reconstruction)
+  - [Resolution estimation](Resolution estimation)
