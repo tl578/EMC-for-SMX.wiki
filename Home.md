@@ -18,3 +18,11 @@ The workflow of the analysis is shown below:
 The files and modules relevant to the analysis include:
 1. ```config.ini```: configuration file that records the reconstruction parameters.
 2. ```init-recon.py```: python script that initializes the reconstruction.
+3. ```aux```: directory that stores auxiliary files.
+4. ```make-detector```: maps detector pixels to reciprocal space.
+5. ```make-background```: generates pixel-wise background estimates and identifies Bragg peak candidates.
+6. ```make-powder```: generates pseudo-powder patterns.
+7. ```make-quaternion```: generates rotation samples.
+8. ```orient-peak```: finds probable orientations for each data frame.
+9. ```reduce-data```: converts data to the format used by the EMC algorithm.
+10. ```make-Ematrix```: creates mapping between Bragg peaks and detector pixels at different orientations.
