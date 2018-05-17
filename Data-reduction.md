@@ -47,8 +47,8 @@ to generate the file, ```mask.dat```, in ```aux``` to exclude the detector gaps 
 Here ```[path to frame]``` is the path to one of the data frames in the *cbf* format.
 You should expect to see a masked data frame that looks like:
 
-<img src="https://github.com/tl578/EMC-for-SMX/blob/deploy/images/mask.png" width=250> <br/><br/>
-The files that record the mapping of the detector pixels to reciprocal space are obtained with the commands:
+<img src="https://github.com/tl578/EMC-for-SMX/blob/deploy/images/mask.png" width=240> <br/><br/>
+The beamstop region will be masked out when generating the files that record the mapping of the detector pixels to reciprocal space, which are obtained by executing the commands:
 ```
 gcc make-detector.c -O3 -lm -o det
 ./det ../config.ini >> run.log
