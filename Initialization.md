@@ -16,5 +16,6 @@ After moving to ```EMC-for-SMX```, the initialization step is completed by execu
 ```
 python init-recon.py [reduced-data-dir]
 ```
+This command updates the configuration file, ```config.ini```, and creates a soft link to ```[reduced-data-dir]/Data```.
 Here ```[reduced-data-dir]``` represents the directory that will be used to store the reduced data on your local computer cluster.
 For the test dataset used in our demonstration, the resulting reduced data size is about 400 GB.
