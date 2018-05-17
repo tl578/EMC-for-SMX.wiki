@@ -13,4 +13,7 @@ This can be done by downloading the reduced data provided by us, which is descri
 
 The workflow of the analysis is shown below:
 
-<img src="https://github.com/tl578/EMC-for-SMX/blob/deploy/images/smx-workflow.png" width=420>
+<img src="https://github.com/tl578/EMC-for-SMX/blob/deploy/images/smx-workflow.png" width=420> <br/><br/>
+The files and modules relevant to the analysis include:
+1. ```config.ini```: configuration file that records the reconstruction parameters.
+2. ```init-recon.py```: python script that initializes the reconstruction.
