@@ -1,23 +1,9 @@
-The data reduction step consists of the following modules:
-- [make-detector](#make-detector)
-- [make-background](#make-background)
-- [make-powder](#make-powder)
-- [make-quaternion](#make-quaternion)
-- [orient-peak](#orient-peak)
-- [reduce-data](#reduce-data)
-- [make-Ematrix](#make-Ematrix)
+The data reduction step can be divided into the following processes:
+
+This step can be skipped by directly using the reduced data deposited on CXIDB, which will be described in [skip data reduction](#skip-data-reduction).
 
 
-### make-detector
 
-### make-background
 
-### make-powder
 
-### make-quaternion
-
-### orient-peak
-
-### reduce-data
-
-### make-Ematrix
+### skip data reduction
