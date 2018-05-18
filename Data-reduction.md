@@ -4,6 +4,7 @@ The data reduction step can be divided into the following processes:
 - [Lattice parameter estimation](#lattice-parameter-estimation)
 - [Finding probable orientations](#finding-probable-orientations)
 - [Data conversion](#data-conversion)
+- [Expansion matrix calculation](#expansion-matrix-calculation)
 
 Here we generate the necessary files for the EMC reconstruction.
 For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [Skip data reduction](#skip-data-reduction).
@@ -187,6 +188,19 @@ The file ```mpi_datafile``` is generated using the commands
 make
 ./wr-data ../config.ini >> run.log &
 ```
+
+
+### Expansion matrix calculation
+Since the crystal diffraction signals are concentrated in the Bragg spots, we can speed up the expand (E) step of the EMC reconstruction by precalculating a look-up table that records the mapping between the Bragg peaks and the detector pixels over all rotation samples.
+This can be done by moving to the directory ```make-Ematrix``` and executing the commands
+```
+mpicc mpi-make-Emat.c -O3 -lm -o emat
+mpirun -np [nproc] ./emat -low ../config.ini > run.log &
+```
+Here ```[nproc]``` is the number of processors to be used.
+The mapping is stored in the files ```r2peak_file``` and ```peak2r_file```, whose locations are specified in the ```[make-Ematrix]``` section of ```config.ini```.
+
+
 
 
 
