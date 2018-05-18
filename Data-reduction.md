@@ -201,7 +201,15 @@ Here ```[nproc]``` is the number of processors to be used.
 The mapping is stored in the files ```r2peak_file``` and ```peak2r_file```, whose locations are specified in the ```[make-Ematrix]``` section of ```config.ini```.
 
 
-
-
-
 ### Skipping data reduction
+For those who would like to try an EMC reconstruction immediately, we have provided the reduced data generated from the test dataset following the data processing procedures described above.
+The reduced data can be downloaded from CXIDB using the command
+```
+wget [website link] -o reduced-data.log &
+```
+After decompressing the file, we move to the resulting directory ```skip-data-reduction```, and execute the command
+```
+python distribute-files.py [work-dir] > dist.log &
+```
+to move the necessary files to their appropriate locations to get ready for the EMC reconstruction.
+Here ```[work-dir]``` denotes the path to the working directory, ```EMC-for-SMX```.
