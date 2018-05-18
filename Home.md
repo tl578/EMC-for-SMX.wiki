@@ -10,7 +10,7 @@ The analysis consists of four main steps:
 4. [Resolution estimation](Resolution-estimation)
 
 For the test dataset, the data reduction step can be skipped for those who would like to try an EMC reconstruction immediately.
-This can be done by downloading the reduced data provided by us, which is described in [Skip data reduction](https://github.com/tl578/EMC-for-SMX/wiki/Data-reduction#skip-data-reduction)
+This can be done by downloading the reduced data provided by us, which is described in [Skipping data reduction](https://github.com/tl578/EMC-for-SMX/wiki/Data-reduction#skipping-data-reduction)
 
 The workflow of the analysis is shown below:
 
