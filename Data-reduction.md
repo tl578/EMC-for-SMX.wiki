@@ -94,5 +94,13 @@ A Bragg peak candidate is assumed to contain at least ```min_patch_sz``` but no 
 Only the data frames with at least ```min_num_peak``` but no more than ```max_num_peak``` candidate peaks are kept for the later analysis.
 The enforcement of data sparsity can be removed by making ```max_num_peak``` a large integer.
 
+By executing the commands
+```
+gcc make-powder.c -O3 -lm -o powder
+./powder ../config.ini > run.log
+```
+we generate ```frame-peak-count.dat```, ```peak-sz-count.dat```, ```1d-pseudo-powder.dat``` and ```2d-pseudo-powder.dat```.
+
+
 
 ### skip data reduction
