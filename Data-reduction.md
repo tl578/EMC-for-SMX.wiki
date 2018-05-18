@@ -44,12 +44,12 @@ After updating the parameters, we move to the directory ```make-detector``` and 
 ```
 python make-mask.py [path to frame] > run.log
 ```
-to generate the file ```mask.dat``` in ```aux``` to exclude the detector gaps and the pixels shadowed by the beamstop holder.
+to generate the file ```mask.dat``` in the directory ```aux``` to exclude the detector gaps and the pixels shadowed by the beamstop holder.
 Here ```[path to frame]``` is the path to one of the data frames in the *cbf* format.
 You should expect to see a masked data frame that looks like:
 
 <img src="https://github.com/tl578/EMC-for-SMX/blob/deploy/images/mask.png" width=240> <br/><br/>
-The beamstop region will be masked out when generating the files that record the mapping of the detector pixels to reciprocal space, which are obtained by executing the commands:
+The beamstop region will be masked out in the files that record the mapping of the detector pixels to reciprocal space, which are obtained by executing the commands:
 ```
 gcc make-detector.c -O3 -lm -o det
 ./det ../config.ini >> run.log
