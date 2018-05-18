@@ -1,4 +1,4 @@
-Here we download the test dataset and the source code of our analysis package, and set up the environment for data processing.
+Here we download the test dataset and the source code of the analysis package, and set up the environment for data processing.
 
 The data can be downloaded from the Coherent X-ray Imaging Data Bank (CXIDB) using the command
 ```
