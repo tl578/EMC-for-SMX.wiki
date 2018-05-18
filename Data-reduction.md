@@ -56,7 +56,7 @@ gcc make-detector.c -O3 -lm -o det
 ```
 
 ### Background estimation and peak finding
-After moving to the directory, ```make-background```, we generate the lists of the filenames associated with each data frame using the command:
+After moving to the directory ```make-background```, we generate the lists of the filenames associated with each data frame using the command:
 ```
 python make-filelists.py [raw-data-dir]
 ```
@@ -70,7 +70,7 @@ hot_pix_thres = 1e4
 qlen = 500
 ```
 The execution of ```make-filelists.py``` has automatically updated the value of ```num_raw_data```, the total number of data frames.
-The number, ```hot_pix_thres```, is the threshold value beyond which a pixel is identified as defective and masked out.
+The parameter ```hot_pix_thres``` is the threshold value beyond which a pixel is identified as defective and masked out.
 In our analysis, we assume that the background scatter in each data frame is azimuthally symmetric about the incident X-ray beam, and ```qlen``` represents the number of bins that divide the spatial frequency magnitudes with equal spacing for the background estimation.
 Finally, we execute the commands:
 ```
