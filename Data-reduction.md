@@ -2,9 +2,10 @@ The data reduction step can be divided into the following processes:
 - [Mapping detector pixels](#mapping-detector-pixels)
 - [Background estimation and peak finding](#background-estimation-and-peak-finding)
 - [Lattice parameter estimation](#lattice-parameter-estimation)
+- [Finding probable orientations](#finding-probable-orientations)
 
 Here we generate the necessary files for the EMC reconstruction.
-For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [skip data reduction](#skip-data-reduction).
+For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [Skip data reduction](#skip-data-reduction).
 
 
 ### Mapping detector pixels
@@ -128,4 +129,9 @@ in the file ```basis-vec.dat``` in the directory ```aux```, where ```u```, ```v`
 This file should be created by the user for general crystal lattices.
 
 
-### skip data reduction
+### Finding probable orientations
+
+
+
+
+### Skip data reduction
