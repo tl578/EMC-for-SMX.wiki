@@ -1,7 +1,7 @@
 The data reduction step can be divided into the following processes:
 - [Mapping detector pixels](#mapping-detector-pixels)
 - [Background estimation and peak finding](#background-estimation-and-peak-finding)
-
+- [Lattice parameter estimation](#lattice-parameter-estimation)
 
 Here we generate the necessary files for the EMC reconstruction.
 For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [skip data reduction](#skip-data-reduction).
@@ -78,6 +78,21 @@ make
 mpirun -np [nproc] ./ave_bg ../config.ini > run.log &
 ```
 to estimate the pixel-wise background values and identify the outlier pixels in each frame, where ```[nproc]``` is the number of processors used in the parallel processing. 
+
+
+### Lattice parameter estimation
+Next, we move to the directory, ```make-powder```, to estimate the lattice parameters.
+The parameters in the ```[make-powder]``` section in ```config.ini``` are:
+```ini
+[make-powder]
+min_patch_sz = 2
+max_patch_sz = 10
+min_num_peak = 3
+max_num_peak = 20
+```
+A Bragg peak candidate is assumed to contain at least ```min_patch_sz``` but no more than ```max_patch_sz``` contiguous outlier pixels identified from the diffuse background scatter.
+Only the data frames with at least ```min_num_peak``` but no more than ```max_num_peak``` candidate peaks are kept for the later analysis.
+The enforcement of data sparsity can be removed by making ```max_num_peak``` a large integer.
 
 
 ### skip data reduction
