@@ -7,7 +7,7 @@ The data reduction step can be divided into the following processes:
 - [Expansion matrix calculation](#expansion-matrix-calculation)
 
 Here we generate the necessary files for the EMC reconstruction.
-For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [Skip data reduction](#skip-data-reduction).
+For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [Skipping data reduction](#skipping-data-reduction).
 
 
 ### Mapping detector pixels
@@ -204,4 +204,4 @@ The mapping is stored in the files ```r2peak_file``` and ```peak2r_file```, whos
 
 
 
-### Skip data reduction
+### Skipping data reduction
