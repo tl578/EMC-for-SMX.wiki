@@ -81,7 +81,7 @@ to estimate the pixel-wise background values and identify the outlier pixels in 
 
 
 ### Lattice parameter estimation
-Next, we move to the directory, ```make-powder```, to estimate the lattice parameters.
+Next, we move to the directory ```make-powder``` to estimate the lattice parameters.
 The parameters in the ```[make-powder]``` section in ```config.ini``` are:
 ```ini
 [make-powder]
@@ -99,8 +99,33 @@ By executing the commands
 gcc make-powder.c -O3 -lm -o powder
 ./powder ../config.ini > run.log
 ```
-we generate ```frame-peak-count.dat```, ```peak-sz-count.dat```, ```1d-pseudo-powder.dat``` and ```2d-pseudo-powder.dat```.
+we generate the files ```frame-peak-count.dat```, ```patch-sz-count.dat```, ```1d-pseudo-powder.dat``` and ```2d-pseudo-powder.dat```.
+The number of candidate peaks in each data frame is recorded in ```frame-peak-count.dat```.
+The file ```patch-sz-count.dat``` represents the histogram of the size of contiguous outlier pixels, from which we can check if the original choice of ```max_patch_sz``` is reasonable.
+The file ```1d-pseudo-powder.dat``` contains three columns: the spatial frequency magnitudes, the counts of inter-peak distances in reciprocal space in each frame, and the counts of spatial frequency magnitudes of the candidate peaks.
+Finally, the file ```2d-pseudo-powder.dat``` records the maximum photon count in each detector pixel.
 
+In the analysis of the test dataset, we fit the lattice parameters ```a = 79.1 Å``` and ```c = 38.4 Å``` by assuming a primitive tetragonal lattice.
+This choice can be assessed by executing the command
+```
+python plot-1d-powder.py
+```
+to plot the histograms of the inter-peak distances and the spatial frequency magnitudes of the candidate peaks.
+For general crystal lattices, the lattice parameters have to be estimated by fitting the histogram of the inter-peak distances.
+By executing the command
+```
+python plot-2d-powder.py
+```
+we plot the 2D pseudo-powder pattern to check if the original estimates of the parameters ```(cx, cy)```, the beam incidence point on the detector, and ```(sx, sy, sz)```, the beam incidence direction, are reasonable.
+The whole data processing from [Mapping detector pixels](#mapping-detector-pixels) to here should be rerun if these parameters have to be changed.
+The values of the estimated lattice parameters are stored as a 3×3 matrix
+```
+u[0] v[0] w[0]
+u[1] v[1] w[1]
+u[2] v[2] w[2]
+```
+in the file ```basis-vec.dat``` in the directory ```aux```, where ```u```, ```v``` and ```w``` denote the basis vectors of the primitive unit cell in units of Å.
+This file should be created by the user for general crystal lattices.
 
 
 ### skip data reduction
