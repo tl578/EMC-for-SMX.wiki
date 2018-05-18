@@ -3,6 +3,7 @@ The data reduction step can be divided into the following processes:
 - [Background estimation and peak finding](#background-estimation-and-peak-finding)
 - [Lattice parameter estimation](#lattice-parameter-estimation)
 - [Finding probable orientations](#finding-probable-orientations)
+- [Data conversion](#data-conversion)
 
 Here we generate the necessary files for the EMC reconstruction.
 For the test dataset, this step can be skipped by directly using the reduced data provided by us, which will be described in [Skip data reduction](#skip-data-reduction).
@@ -159,6 +160,34 @@ mpirun -np [nproc] ./orient ../config.ini > run.log &
 ```
 to find the probable orientations for each frame, where ```[nproc]``` is the number of processors to be used.
 The output file ```num_prob_orien.dat``` records the number of probable orientations for each data frame.
+
+
+### Data conversion
+We then move to the directory ```reduce-data``` to convert data to the format that will be used by the EMC reconstruction.
+In the ```[reduce-data]``` section of ```config.ini```, we have the parameters:
+```ini
+[orient-peak]
+nproc = 20
+mpi_bgfile = [reduced-data-dir]/Data/mpi-bg_model.bin
+mpi_datafile = [reduced-data-dir]/Data/mpi-datafile.bin
+```
+Here ```nproc``` is the number of processors that will be used for the EMC reconstruction, and ```[reduced-data-dir]``` is the directory we used in [Initialization](https://github.com/tl578/EMC-for-SMX/wiki/Initialization).
+The files ```mpi_bgfile``` and ```mpi_datafile``` store the background estimates and photon counts of the data frames that will be input to the EMC algorithm, respectively.
+In order to reduce the time spent on reading data, the photon counts are stored as short integers.
+The frames with more than ```max_num_peak``` identified peaks or no probable orientations found in [Finding probable orientations](#finding-probable-orientations) will be excluded.
+
+We generate ```mpi_bgfile``` and other auxiliary files by executing the commands
+```
+gcc reduce-data.c -O3 -lm -o reduce-data
+./reduce-data ../config.ini > run.log
+```
+The order of the frames is rearranged to balance the work loads between the ```nproc``` processors based on the number of probable orientations per frame, and this information is stored in the file ```reduced-data_id.dat```.
+The file ```mpi_datafile``` is generated using the commands
+```
+make
+./wr-data ../config.ini >> run.log &
+```
+
 
 
 ### Skip data reduction
