@@ -130,8 +130,35 @@ This file should be created by the user for general crystal lattices.
 
 
 ### Finding probable orientations
+Here we narrow down the number of probable orientations for each frame by directly rotating the centroids of the candidate peaks over all rotation samples in reciprocal space.
+An orientation is kept for a particular frame if at least ```min_num_peak``` candidate peaks overlap with the predicted Bragg peaks.
+In the ```[orient-peak]``` section in ```config.ini``` we have the parameters
+```ini
+[orient-peak]
+res_cutoff = 4.0
+VN = 15
+gw = 2.0
+```
+The parameter ```res_cutoff``` specifies the highest resolution of data in unit of Å that will be used in determining the probable orientations and the low-resolution EMC reconstruction.
+The parameter ``` VN``` denotes the number of voxels between the closest Bragg peaks in reciprocal space, and ```gw``` defines the radius of a Bragg peak in unit of voxel.
 
+After updating the parameters, we move to the directory ```make-quaternion``` to generate the rotation samples with the command
+```
+python make-rot-samples.py [num_div]
+```
+The integer ```[num_div]``` specifies the angular resolution by ```δθ = 0.944/[num_div]```.
+An angular resolution of at least ```2gw·res_cutoff·min_rcell/VN``` is required in order to not to miss any Bragg peaks.
+Here ```min_rcell``` denotes the minimum peak distance in reciprocal space, with unit of 1/Å.
+For the test dataset, we have ```min_rcell = 1/a```, and the resulting angular resolution corresponds to ```[num_div] = 70```.
+This command creates the file ```c-quaternion[num_div].bin``` in the directory ```aux```.
 
+Finally, we move to the directory ```orient-peak```, and execute the commands 
+```
+mpicc mpi-sync-orient-peak.c -O3 -lm -o orient
+mpirun -np [nproc] ./orient ../config.ini > run.log &
+```
+to find the probable orientations for each frame, where ```[nproc]``` is the number of processors to be used.
+One of the output files, ```num_prob_orien.dat```, records the number of probable orientations for each data frame.
 
 
 ### Skip data reduction
