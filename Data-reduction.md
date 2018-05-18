@@ -32,19 +32,19 @@ sy = -0.01
 sz = -1
 ```
 
-The parameters, ```num_row``` and ```num_col```, specify the detector size in pixels.
+The parameters ```num_row``` and ```num_col``` specify the detector size in pixels.
 The pixels are labeled by coordinates ```(x,y)```, with ```x = 0, 1,..., num_row−1``` and ```y = 0, 1,..., num_col−1```. 
 With this choice of coordinates, the upper-left detector pixel has coordinates ```(0,0)```, and the X-ray beam is incident in the ```-z``` direction.
 We assume the X-ray polarization is in the ```y``` direction, because the main application of our program is on the analysis of SMX data taken at storage ring synchrotron sources.
-The parameters, ```(cx, cy)```, label the beam incidence point on the detector, and ```Rstop``` is the beamstop radius in pixels.
+The parameters ```(cx, cy)``` label the beam incidence point on the detector, and ```Rstop``` is the beamstop radius in pixels.
 The other parameters include ```detd```, the sample-to-detector distance, ```px```, the squared detector pixel size, ```wl```, the incident X-ray wavelength, and ```res_max```, the maximum resolution of the pixels that will be considered in the reconstruction.
-The vector, ```(sx,sy,sz)```, indicates the beam incidence direction (does not have to be normalized), and is typically set as ```(0, 0, −1)```.
+The vector ```(sx,sy,sz)``` indicates the beam incidence direction (does not have to be normalized), and is typically set as ```(0, 0, −1)```.
 
-After updating the parameters, we move to the directory, ```make-detector```, and execute the command
+After updating the parameters, we move to the directory ```make-detector``` and execute the command
 ```
 python make-mask.py [path to frame] > run.log
 ```
-to generate the file, ```mask.dat```, in ```aux``` to exclude the detector gaps and the pixels shadowed by the beamstop holder.
+to generate the file ```mask.dat``` in ```aux``` to exclude the detector gaps and the pixels shadowed by the beamstop holder.
 Here ```[path to frame]``` is the path to one of the data frames in the *cbf* format.
 You should expect to see a masked data frame that looks like:
 
