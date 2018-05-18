@@ -158,7 +158,7 @@ mpicc mpi-sync-orient-peak.c -O3 -lm -o orient
 mpirun -np [nproc] ./orient ../config.ini > run.log &
 ```
 to find the probable orientations for each frame, where ```[nproc]``` is the number of processors to be used.
-One of the output files, ```num_prob_orien.dat```, records the number of probable orientations for each data frame.
+The output file ```num_prob_orien.dat``` records the number of probable orientations for each data frame.
 
 
 ### Skip data reduction
