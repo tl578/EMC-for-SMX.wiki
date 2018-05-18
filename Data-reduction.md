@@ -56,7 +56,6 @@ gcc make-detector.c -O3 -lm -o det
 ```
 
 ### Background estimation and peak finding
-In our analysis, we assume that the background scatter in each data frame is azimuthally symmetric about the incident X-ray beam.
 After moving to the directory, ```make-background```, we generate the lists of the filenames associated with each data frame using the command:
 ```
 python make-filelists.py [raw-data-dir]
@@ -70,6 +69,15 @@ num_raw_data = 79992
 hot_pix_thres = 1e4
 qlen = 500
 ```
+The execution of ```make-filelists.py``` has automatically updated the value of ```num_raw_data```, the total number of data frames.
+The number, ```hot_pix_thres```, is the threshold value beyond which a pixel is identified as defective and masked out.
+In our analysis, we assume that the background scatter in each data frame is azimuthally symmetric about the incident X-ray beam, and ```qlen``` represents the number of bins that divide the spatial frequency magnitudes with equal spacing for the background estimation.
+Finally, we execute the commands:
+```
+make
+mpirun -np [nproc] ./ave_bg ../config.ini > run.log &
+```
+to estimate the pixel-wise background values and identify the outlier pixels in each frame, where ```[nproc]``` is the number of processors used in the parallel processing. 
 
 
 ### skip data reduction
