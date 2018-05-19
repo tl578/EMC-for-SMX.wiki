@@ -26,3 +26,8 @@ The files and modules relevant to the analysis include:
 8. ```orient-peak```: finds probable orientations for each data frame.
 9. ```reduce-data```: converts data to the format used by the EMC algorithm.
 10. ```make-Ematrix```: creates mapping between Bragg peaks and detector pixels at different orientations.
+11. ```low-res-emc```: low-resolution reconstruction using the standard EMC algorithm.
+12. ```rej-frames```: rejects frames with no or multiple crystals.
+13. ```setup-local```: creates the necessary files for the high-resolution reconstruction.
+14. ```local-update```: high-resolution reconstruction using the local update scheme of the EMC algorithm.
+15. ```cal-CC```: splits data into two halves to implement two independent reconstructions to calculate the correlation coefficient, ```CC*```.
