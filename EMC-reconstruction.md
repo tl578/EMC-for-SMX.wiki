@@ -61,6 +61,42 @@ python rej-frames.py
 ```
 to exclude the frames that contain no or multiple crystals.
 This command creates an updated ```start_phi_file``` in ```aux```.
+The excluded frames will have the scale factors, ```φk```, set as zero.
 
 
 ### High-resolution EMC reconstruction
+Here the local update scheme of the EMC algorithm is implemented to extend the reconstruction to high resolution based on the converged models and probability distribution given by the low-resolution reconstruction.
+We first choose the resolution cutoff that will be used in the high-resolution EMC reconstruction. 
+This value is specified by the parameter ```high_res_cutoff``` in ```config.ini```, and should be larger than ```res_max``` but smaller than ```res_cutoff```.
+
+We then move to the directory ```setup-local```, and execute the command 
+```
+python setup-quat.py > run.log &
+```
+to generate the rotation samples that will be used and the file that stores the mapping between this rotation sampling and that used in the low-resolution reconstruction.
+The angular resolution of the new rotation samples is chosen to not to miss any Bragg peaks within the resolution ```high_res_cutoff```.
+By executing the command
+```
+python setup-intens.py >> run.log &
+```
+we generate the initial 3D intensity model for the high-resolution reconstruction, which is stored in the file ```start_intens_file```.
+Finally, the mapping between Bragg peaks and detector pixels for the new rotation samples is generated using the command
+```
+python setup-Ematrix.py >> run.log &
+```
+This mapping is stored in the files ```local_r2peak_file``` and ```local_peak2r_file```, as
+specified in ```config.ini```.
+
+After moving to the directory ```local-update``` we start the high-resolution reconstruction using the commands
+```
+make
+mpirun -np [nproc] ./emc ../config.ini [iter] > run.log &
+```
+The parameter ```[nproc]``` should be the same as the value specified in ```config.ini```, and ```[iter]``` is the number of EMC iterations.
+The output files of the n-th EMC iteration are stored in the directory ```prob_dir/iter_flag-[n]```.
+When the reconstruction reaches convergence, we execute the command
+```
+python move-recon-files.py
+```
+to create the directory ```high-res-recon``` in ```prob_dir```, and move ```start_phi_file```,
+```start_intens_file``` and the output files of the reconstruction there.
