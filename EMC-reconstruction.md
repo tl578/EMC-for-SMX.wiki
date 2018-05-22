@@ -62,8 +62,7 @@ Finally, we move to the directory ```rej-frames``` and execute the command
 python rej-frames.py ../config.ini
 ```
 to exclude the frames that contain no or multiple crystals.
-This command creates an updated ```start_phi_file``` in ```aux```.
-The excluded frames will have the scale factors, ```φk```, set as zero.
+This command creates an updated ```start_phi_file```, where the excluded frames will have the scale factors, ```φk```, set as zero.
 
 
 ### High-resolution EMC reconstruction
@@ -73,18 +72,18 @@ This value is specified by the parameter ```high_res_cutoff``` in ```config.ini`
 
 We then move to the directory ```setup-local```, and execute the command 
 ```
-python setup-quat.py > run.log &
+python setup-quat.py ../config.ini >> run.log &
 ```
 to generate the rotation samples that will be used and the file that stores the mapping between this rotation sampling and that used in the low-resolution reconstruction.
 The angular resolution of the new rotation samples is chosen to not to miss any Bragg peaks within the resolution ```high_res_cutoff```.
 By executing the command
 ```
-python setup-intens.py >> run.log &
+python setup-intens.py ../config.ini >> run.log &
 ```
 we generate the initial 3D intensity model for the high-resolution reconstruction, which is stored in the file ```start_intens_file```.
 Finally, the mapping between Bragg peaks and detector pixels for the new rotation samples is generated using the command
 ```
-python setup-Ematrix.py >> run.log &
+python setup-Ematrix.py ../config.ini >> run.log &
 ```
 This mapping is stored in the files ```local_r2peak_file``` and ```local_peak2r_file```, as
 specified in ```config.ini```.
@@ -98,7 +97,7 @@ The parameter ```[nproc]``` should be the same as the value specified in ```conf
 The output files of the n-th EMC iteration are stored in the directory ```prob_dir/iter_flag-[n]```.
 When the reconstruction reaches convergence, we execute the command
 ```
-python move-recon-files.py
+python move-recon-files.py ../config.ini
 ```
 to create the directory ```high-res-recon``` in ```prob_dir```, and move ```start_phi_file```,
 ```start_intens_file``` and the output files of the reconstruction there.
