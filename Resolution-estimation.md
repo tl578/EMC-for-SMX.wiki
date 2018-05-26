@@ -9,3 +9,4 @@ After completing the two independent reconstructions, we move back to the direct
 ```
 python cal-CC.py
 ```
+The resolution is conventionally determined by the spatial frequency magnitude where ```CC*``` drops to 0.5.
