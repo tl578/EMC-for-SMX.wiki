@@ -1,8 +1,8 @@
 Here we download the test dataset and the source code of the analysis package, and set up the environment for data processing.
 
-The data can be downloaded from the Coherent X-ray Imaging Data Bank (CXIDB) using the command
+The data is deposited on the Coherent X-ray Imaging Data Bank (CXIDB) and can be downloaded from the website
 ```
-wget [website link] -o data.log &
+http://cxidb.org/data/82/raw-data
 ```
 to the hard drive of a local computer cluster.
 
