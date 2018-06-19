@@ -203,13 +203,13 @@ The mapping is stored in the files ```r2peak_file``` and ```peak2r_file```, whos
 
 ### Skipping data reduction
 For those who would like to try an EMC reconstruction immediately, we have provided the reduced data generated from the test dataset following the data processing procedures described above.
-The reduced data can be downloaded from CXIDB using the command
+After creating the directory ```skip-data-reduction```, the reduced data can be downloaded from the website
 ```
-wget [website link] -o reduced-data.log &
+http://cxidb.org/data/82/reduced-data
 ```
-After decompressing the file, we move to the resulting directory ```skip-data-reduction```, and execute the command
+The downloaded files are moved to their appropriate locations by executing the command
 ```
 python distribute-files.py [work-dir] > dist.log &
 ```
-to move the necessary files to their appropriate locations to get ready for the EMC reconstruction.
+to get ready for the EMC reconstruction.
 Here ```[work-dir]``` denotes the path to the working directory, ```EMC-for-SMX```.
